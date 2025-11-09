@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package miner;
+
+service Miner {
+  rpc GetTransactionID (Empty) returns (TransactionIDResponse);
+  rpc GetChallenge (TransactionIDRequest) returns (ChallengeResponse);
+  rpc GetTransactionStatus (TransactionIDRequest) returns (StatusResponse);
+  rpc SubmitChallenge (SubmitRequest) returns (SubmitResponse);
+  rpc GetWinner (TransactionIDRequest) returns (WinnerResponse);
+  rpc GetSolution (TransactionIDRequest) returns (SolutionResponse);
+}
+
+message Empty {}
+
+message TransactionIDRequest {
+  int32 transaction_id = 1;
+}
+
+message TransactionIDResponse {
+  int32 transaction_id = 1;
+}
+
+message ChallengeResponse {
+  int32 challenge = 1;  // número de 1 a 20
+}
+
+message StatusResponse {
+  int32 status = 1; // 0 resolvido, 1 pendente, -1 inválido
+}
+
+message SubmitRequest {
+  int32 transaction_id = 1;
+  int32 client_id = 2;
+  string solution = 3;
+}
+
+message SubmitResponse {
+  int32 code = 1; // 1 ok, 0 inválida, 2 já resolvido, -1 id inválida
+}
+
+message WinnerResponse {
+  int32 winner_client_id = 1; // 0 sem winner, -1 inválido
+}
+
+message SolutionResponse {
+  int32 status = 1;
+  string solution = 2;
+  int32 challenge = 3;
+}

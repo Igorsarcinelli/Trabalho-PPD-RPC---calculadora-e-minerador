@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package calculator;
+
+service Calculator {
+  rpc Add (BinaryOp) returns (UnaryResult);
+  rpc Sub (BinaryOp) returns (UnaryResult);
+  rpc Mul (BinaryOp) returns (UnaryResult);
+  rpc Div (BinaryOp) returns (UnaryResult);
+}
+
+message BinaryOp {
+  double a = 1;
+  double b = 2;
+}
+
+message UnaryResult {
+  double result = 1;
+  string error = 2;
+}
+
